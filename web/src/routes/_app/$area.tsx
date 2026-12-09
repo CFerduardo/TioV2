@@ -28,7 +28,7 @@ function Avance({ area, tareas, className }: { area: Area; tareas: Tarea[]; clas
         ))}
       </div>
       <p className="num text-sm text-secondary">
-        <TextoArc texto={`${listas} de ${tareas.length} ${tareas.length === 1 ? "tarea lista" : "tareas listas"} en el sistema nuevo`} retraso={0.25} />
+        <TextoArc texto={`${listas} de ${tareas.length} ${tareas.length === 1 ? "tarea lista" : "tareas listas"}`} retraso={0.25} />
       </p>
     </div>
   );

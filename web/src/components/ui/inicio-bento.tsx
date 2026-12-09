@@ -220,7 +220,7 @@ function BloqueLista({ tarea: t, indice, clase }: { tarea: Tarea; indice: number
   );
 }
 
-/** Tarea que sigue en el sistema anterior, como bloque propio: lleva a su página de estado. */
+/** Tarea todavía en desarrollo, como bloque propio: lleva a su página de estado. */
 function BloquePendiente({ tarea: t, indice, clase }: { tarea: Tarea; indice: number; clase: string }) {
   return (
     <Entrada
@@ -231,7 +231,7 @@ function BloquePendiente({ tarea: t, indice, clase }: { tarea: Tarea; indice: nu
       <div className="flex items-start justify-between gap-3">
         <t.m.icon className="size-7" style={{ color: t.area.color }} strokeWidth={1.5} aria-hidden />
         <span className="text-xs text-muted">
-          <TextoArc texto="En migración" retraso={retraso(indice)} />
+          <TextoArc texto="En desarrollo" retraso={retraso(indice)} />
         </span>
       </div>
       <div className="grid gap-1">
@@ -260,7 +260,7 @@ function BloqueArea({ grupo: g, indice, clase }: { grupo: Grupo; indice: number;
         </h2>
         {g.tareas.every((t) => !t.m.ruta) && (
           <span className="text-xs text-muted">
-            <TextoArc texto="En migración" retraso={retraso(indice) + 0.04} />
+            <TextoArc texto="En desarrollo" retraso={retraso(indice) + 0.04} />
           </span>
         )}
       </div>
@@ -273,7 +273,7 @@ function BloqueArea({ grupo: g, indice, clase }: { grupo: Grupo; indice: number;
             >
               <m.icon className="size-4 shrink-0" style={{ color: g.area.color }} strokeWidth={1.7} aria-hidden />
               <TextoArc texto={accion(m)} retraso={retraso(indice) + 0.08 + k * 0.05} className="min-w-0 flex-1" />
-              {!m.ruta && !g.tareas.every((t) => !t.m.ruta) && <span className="shrink-0 text-xs text-muted">En migración</span>}
+              {!m.ruta && !g.tareas.every((t) => !t.m.ruta) && <span className="shrink-0 text-xs text-muted">En desarrollo</span>}
               <ArrowRight className="size-3.5 shrink-0 opacity-0 transition-[opacity,transform] duration-150 group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden />
             </Link>
           </li>

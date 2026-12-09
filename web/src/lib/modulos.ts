@@ -37,7 +37,7 @@ export interface Modulo {
   descripcion: string;
   permiso: string;
   icon: LucideIcon;
-  /** Ruta en la app cuando ya está migrado; sin ruta = todavía en el sistema anterior. */
+  /** Ruta en la app cuando ya está disponible; sin ruta = todavía en desarrollo. */
   ruta?: string;
 }
 
@@ -77,7 +77,7 @@ export function areasVisibles(permisos: string[]) {
   return AREAS.map((area) => ({ area, modulos: MODULOS.filter((m) => m.area === area.id && permisos.includes(m.permiso)) })).filter((x) => x.modulos.length > 0);
 }
 
-/** A dónde lleva un área: su único módulo migrado o la página del área. */
+/** A dónde lleva un área: su único módulo disponible o la página del área. */
 export function rutaDeArea(area: AreaId, modulos: Modulo[]) {
   return modulos.length === 1 && modulos[0]!.ruta ? modulos[0]!.ruta : `/${area}`;
 }
@@ -114,6 +114,6 @@ export function tareasVisibles(permisos: string[]): Tarea[] {
   return areasVisibles(permisos).flatMap(({ area, modulos }) => modulos.map((m) => ({ m, area })));
 }
 
-/** A dónde lleva una tarea: su pantalla si ya está migrada; si no, su página de tarea (que explica el estado). */
+/** A dónde lleva una tarea: su pantalla si ya está disponible; si no, su página de tarea (que explica el estado). */
 export const destino = (m: Modulo) => m.ruta ?? `/tarea/${m.id}`;
 export const moduloById = (id: string) => MODULOS.find((m) => m.id === id);

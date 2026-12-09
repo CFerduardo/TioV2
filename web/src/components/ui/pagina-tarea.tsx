@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import { Button } from "@/components/arc/button/button";
 import { EmptyState } from "@/components/arc/empty-state/empty-state";
@@ -10,24 +10,16 @@ import { TextoArc } from "@/components/ui/texto-arc";
 import { accion, type Area, type Modulo, type Tarea } from "@/lib/modulos";
 import { cn } from "@/lib/utils";
 
-const SISTEMA_ANTERIOR = import.meta.env.VITE_SISTEMA_ANTERIOR_URL as string | undefined;
-
 const titular = "font-[family-name:var(--font-display)] text-[length:var(--text-3xl)] leading-tight font-normal tracking-[var(--tracking-display)] text-balance";
 
 type Props = { m: Modulo; area: Area; permitido: boolean; otras: Tarea[] };
 
-/** Botones de Arc teñidos con el tono fuerte del área (Arc pinta el primario con --foreground). */
-function Acciones({ permitido }: { permitido: boolean }) {
+/** Botón de Arc teñido con el tono fuerte del área (Arc pinta el primario con --foreground). */
+function Acciones() {
   const navigate = useNavigate();
   return (
     <div className="flex flex-wrap justify-center gap-2" style={{ "--foreground": FUERTE, "--background": "var(--sobre-fuerte)" } as CSSProperties}>
-      {permitido && SISTEMA_ANTERIOR && (
-        <Button variant="primary" onClick={() => window.open(SISTEMA_ANTERIOR, "_blank", "noopener")}>
-          <ExternalLink size={16} aria-hidden />
-          Abrir el sistema anterior
-        </Button>
-      )}
-      <Button variant={permitido && SISTEMA_ANTERIOR ? "secondary" : "primary"} onClick={() => void navigate({ to: "/" })}>
+      <Button variant="primary" onClick={() => void navigate({ to: "/" })}>
         <ArrowLeft size={16} aria-hidden />
         Volver al inicio
       </Button>
@@ -40,16 +32,16 @@ function Estado({ m, permitido }: { m: Modulo; permitido: boolean }) {
     <EmptyState
       label="Estado de la tarea"
       icon={<m.icon style={{ color: FUERTE }} />}
-      title="Esta tarea se está trasladando al sistema nuevo"
-      description="Mientras tanto, siga haciéndola en el sistema anterior. Aparecerá aquí, en el mismo lugar, en cuanto esté lista."
-      action={<Acciones permitido />}
+      title="Esta tarea todavía no está disponible"
+      description="Se está construyendo en esta versión del sistema. Aparecerá aquí, en el mismo lugar, en cuanto esté lista."
+      action={<Acciones />}
     />
   ) : (
     <EmptyState
       label="Sin acceso"
       title="No tiene acceso a esta tarea"
       description="Su rol no incluye esta tarea. Si la necesita, pídala al departamento de Tecnología."
-      action={<Acciones permitido={false} />}
+      action={<Acciones />}
     />
   );
 }
@@ -64,7 +56,7 @@ function TituloOtras({ area }: { area: Area }) {
 }
 
 /**
- * Página de una tarea en migración: estructura clara y el color de su área en los detalles (pastilla
+ * Página de una tarea en desarrollo: estructura clara y el color de su área en los detalles (pastilla
  * del área, titular e icono, panel de estado tintado, botones y fichas de las otras tareas del área).
  * Todo el texto entra con la animación palabra por palabra de Arc.
  */

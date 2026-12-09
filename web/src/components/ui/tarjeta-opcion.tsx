@@ -33,7 +33,7 @@ export function TarjetaOpcion({ tarea: t, indice, retrasoTexto = 0.35 }: { tarea
           </Badge>
         ) : (
           <Badge size="sm" tone="neutral">
-            En migración
+            En desarrollo
           </Badge>
         )}
       </div>

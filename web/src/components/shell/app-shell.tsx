@@ -61,7 +61,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     ...tareas.map((t) => ({
       id: `go:${destino(t.m)}`,
       label: accion(t.m),
-      description: t.m.ruta ? t.area.nombre : `${t.area.nombre} · todavía en el sistema anterior`,
+      description: t.m.ruta ? t.area.nombre : `${t.area.nombre} · en desarrollo`,
       group: "Ir a",
       keywords: [t.m.nombre, t.area.nombre, t.m.descripcion],
       icon: <AreaDot color={t.area.color} />,

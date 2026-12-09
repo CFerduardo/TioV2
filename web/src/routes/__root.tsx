@@ -14,7 +14,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     <div className="mx-auto max-w-xl px-4 py-24">
       <EmptyState
         title="Esta página no existe"
-        description="Puede que el enlace esté mal escrito o que el módulo todavía no se haya migrado."
+        description="Puede que el enlace esté mal escrito o que el módulo todavía no esté disponible."
         action={
           <Link to="/" className="text-link underline-offset-4 hover:underline">
             Volver al inicio

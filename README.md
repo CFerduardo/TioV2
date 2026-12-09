@@ -1,6 +1,6 @@
 # TIO AMMI · Operaciones
 
-Reescritura del sistema de reportes y operaciones de las sedes (antes Flask, ahora en `legacy/`, que queda solo como referencia hasta terminar la migración).
+Sistema de reportes y operaciones de las sedes. Esta es la versión en uso: todo cambio va en `api/` y `web/`. El sistema Flask anterior queda en `legacy/` solo como referencia (no se usa ni se despliega; no se borra por ahora).
 
 ## Arquitectura
 
