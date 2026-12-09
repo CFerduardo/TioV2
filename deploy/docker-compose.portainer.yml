@@ -1,0 +1,16 @@
+# Stack para Portainer (Stacks > Add stack > Web editor). La imagen tio:latest se importa antes en
+# Images > Import con el tio.tar de `make release`. Las variables de .env.production se cargan en la
+# sección "Environment variables" del stack (botón "Load variables from .env file"): Portainer las
+# guarda como stack.env, que es el archivo que lee este compose. Al arrancar, la app aplica las migraciones.
+services:
+  app:
+    image: tio:latest
+    container_name: tio
+    restart: unless-stopped
+    ports:
+      - "5860:8080"
+    env_file:
+      - stack.env
+    environment:
+      - TZ=America/Caracas
+      - TIO_AUTO_MIGRATE=true

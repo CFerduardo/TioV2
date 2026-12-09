@@ -20,8 +20,9 @@ release:       ## Imagen de producción y carpeta lista para copiar al servidor:
 	docker build -t tio:latest .
 	@dir=release/tio-$$(date +%Y%m%d-%H%M%S); mkdir -p $$dir && \
 	docker save tio:latest -o $$dir/tio.tar && \
-	cp deploy/docker-compose.production.yml $$dir/ && \
+	cp deploy/docker-compose.production.yml deploy/docker-compose.portainer.yml $$dir/ && \
 	install -m 600 deploy/.env.production $$dir/.env.production && \
+	grep -vE '^\s*#|^\s*$$' deploy/.env.production > $$dir/portainer.env && chmod 600 $$dir/portainer.env && \
 	echo "Listo: $$dir (copiar la carpeta al servidor y seguir los pasos de docker-compose.production.yml)"
 
 dev-api:       ## API en :8080 (lee api/.env)
