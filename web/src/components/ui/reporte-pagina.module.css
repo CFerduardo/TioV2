@@ -1,0 +1,56 @@
+/* Página de reporte: cifras en una franja del color del área y tabla ancha con la primera columna fija. */
+.pagina { --fuerte: color-mix(in oklab, var(--area) 72%, var(--tinta-fuerte)); --tinte: color-mix(in oklab, var(--area) 16%, var(--surface)); gap: 24px; }
+
+.cifras { gap: 0; overflow: clip; border-radius: var(--radius-surface); background: var(--fuerte); }
+.cifras article { padding: 20px 24px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.cifras article > div:first-child { margin-bottom: 14px; }
+.cifras article p, .cifras article span { color: var(--sobre-fuerte); }
+
+@media (min-width: 768px) {
+  .pagina thead th[data-key] { height: auto; padding: 0; background: var(--tinte); color: var(--fuerte); white-space: normal; vertical-align: bottom; }
+  .pagina thead th[data-key] button { height: auto; min-height: 48px; padding: 8px 12px; line-height: 1.25; white-space: normal; }
+  .pagina tbody td[data-label] { padding: 0 12px; }
+  .pagina tbody td[data-label][data-numeric] { white-space: nowrap; }
+  .pagina tbody tr:hover td[data-label] { background: var(--tinte); }
+  .pagina tbody td[data-label][data-primary], .pagina thead th[data-key][data-primary] { position: sticky; left: 0; z-index: 2; background: var(--tinte); }
+  .pagina tbody td[data-label][data-primary] { color: var(--fuerte); font-weight: 500; }
+  /* Solo las tablas con muchas columnas se ensanchan y se deslizan. */
+  .pagina table:has(th:nth-child(7)) { min-width: 1180px; }
+}
+
+/* Descarga (quien no ve registros): filtros a la izquierda; a la derecha, resumen de lo que se descarga y el botón al pie. */
+.descarga { display: grid; border-radius: var(--radius-surface); background: var(--surface); }
+.filtros { display: grid; align-content: start; gap: 28px; padding: 40px; }
+/* Cabecera: título a la izquierda y la moneda como interruptor del reporte a la derecha. */
+.arriba { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; }
+.cabeza { display: grid; gap: 4px; flex: 1 1 240px; }
+.cabeza h2 { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 400; line-height: 1.15; letter-spacing: var(--tracking-display); text-wrap: balance; }
+.desc { max-width: 46ch; font-size: var(--text-sm); color: var(--text-secondary); }
+.arriba [role="group"] button { min-height: calc(var(--control-height-md) - 8px); padding: 0 16px; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px 28px; align-items: end; padding-top: 28px; border-top: 1px solid var(--border-subtle); }
+/* El panel ocupa toda la altura: resumen arriba, botón al pie, alineado con el final de los filtros. */
+.lateral { display: grid; grid-template-rows: auto 1fr auto; gap: 22px; padding: 40px; background: var(--surface-muted); }
+.lateral h3 { font-size: var(--text-sm); font-weight: 500; color: var(--text-secondary); }
+.resumen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.resumen > div { display: grid; gap: 2px; }
+.resumen dt { font-size: var(--text-xs); color: var(--text-muted); }
+.resumen dd { font-size: var(--text-sm); font-weight: 500; font-variant-numeric: tabular-nums; }
+.accion { display: grid; gap: 8px; }
+.accion > button { width: 100%; }
+.estado { font-size: var(--text-sm); color: var(--text-secondary); }
+.estado:empty { display: none; }
+.avisos { display: grid; gap: 12px; padding: 0 40px; }
+.avisos:not(:empty) { padding-bottom: 32px; }
+.avisos:empty { display: none; }
+
+@media (min-width: 768px) {
+  .descarga { grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); }
+  .avisos { grid-column: 1 / -1; }
+}
+
+@media (max-width: 639px) {
+  .filtros, .lateral { padding: 24px; gap: 20px; }
+  .campos { padding-top: 20px; gap: 20px; }
+  .avisos { padding: 0 24px; }
+  .avisos:not(:empty) { padding-bottom: 24px; }
+}
