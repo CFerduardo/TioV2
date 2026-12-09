@@ -1,10 +1,13 @@
 # Secretos
 .env
 *.env.local
+.env.production
+*.env.production
 !.env.example
 
 # Compilados
 bin/
+release/
 api/internal/webui/dist/*
 !api/internal/webui/dist/.keep
 

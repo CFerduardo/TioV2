@@ -23,7 +23,7 @@ Requisitos: Go 1.27+, Node 24 + pnpm, Docker.
 
 ```bash
 cp api/.env.example api/.env       # y complete los perfiles TIO_MSSQL_* para ver sedes reales
-make db                            # PostgreSQL en el puerto 5433
+make db                            # PostgreSQL en el puerto 5861
 make admin CEDULA=V12345678        # usuario admin con clave temporal (se pide cambiarla al entrar)
 make dev-api                       # API en :8080 (aplica migraciones al arrancar)
 make dev-web                       # interfaz en http://localhost:5173
@@ -42,6 +42,24 @@ Documentación interactiva de la API (solo con `TIO_DEV=true`): http://localhost
 | Migrar usuarios del sistema viejo | `TIO_LEGACY_DATABASE_URL=... go run ./cmd/tio usuarios importar-legacy` (en `api/`) |
 
 Importar usuarios: las claves viejas estaban en texto plano; se guardan con hash y **cada usuario debe cambiarla en su primer ingreso**. El departamento se convierte en el rol del mismo nombre.
+
+## Producción
+
+La base es el PostgreSQL del servidor 172.21.250.38:50250 (el mismo que Accounts_Payable), con la base propia **`tio`**.
+Al arrancar, la API crea la base si no existe y aplica las migraciones pendientes (`TIO_AUTO_MIGRATE=true`): subir una
+versión nueva basta para migrar.
+
+1. `deploy/.env.production` con las credenciales reales (plantilla: `deploy/.env.production.example`; no se versiona).
+2. `make release` genera `release/tio-AAAAMMDD-HHMMSS/` con la imagen (`tio.tar`), el compose y el `.env.production`.
+3. Copiar esa carpeta al servidor y, dentro de ella:
+
+```bash
+docker load -i tio.tar
+docker compose -f docker-compose.production.yml up -d     # puerto 5860 (APP_PORT para otro)
+docker compose -f docker-compose.production.yml logs -f app
+```
+
+Para migrar sin desplegar, desde un equipo con acceso a la red interna: `make migrate-prod`.
 
 ## Agregar un módulo migrado
 
