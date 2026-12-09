@@ -24,3 +24,6 @@ legacy/uploads/
 
 # impeccable live (sesiones y estado local)
 web/.impeccable/
+
+# Imágenes exportadas por scripts/docker-build.sh
+/*.tar

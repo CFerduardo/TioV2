@@ -2,7 +2,7 @@
 
 dev: db       ## Base + API + web juntas (Ctrl+C detiene API y web; la base sigue arriba)
 	$(MAKE) -j2 dev-api dev-web
-.PHONY: dev db db-down migrate-prod release dev-api dev-web gen gen-sql gen-api web build test lint docker admin
+.PHONY: tar dev db db-down migrate-prod release dev-api dev-web gen gen-sql gen-api web build test lint docker admin
 
 db:            ## PostgreSQL de desarrollo en Docker (puerto 5861)
 	docker compose -f deploy/docker-compose.yml up -d --wait
@@ -14,6 +14,9 @@ migrate-prod:  ## Migraciones en producción (lee deploy/.env.production; base "
 	@test -f deploy/.env.production || { echo "Falta deploy/.env.production (plantilla: deploy/.env.production.example)"; exit 1; }
 	@printf 'Se van a aplicar las migraciones en PRODUCCIÓN (base "TioV2"). Escriba si para continuar: '; read r; [ "$$r" = "si" ]
 	cd api && set -a && . ../deploy/.env.production && set +a && go run ./cmd/tio migrate up
+
+tar:           ## Imagen de producción exportada a tio.tar (VERSION=1.2.0 -> tio-1.2.0.tar)
+	sh scripts/docker-build.sh $(VERSION)
 
 release:       ## Imagen de producción y carpeta lista para copiar al servidor: release/tio-AAAAMMDD-HHMMSS
 	@test -f deploy/.env.production || { echo "Falta deploy/.env.production (plantilla: deploy/.env.production.example)"; exit 1; }
