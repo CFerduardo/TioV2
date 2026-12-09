@@ -16,6 +16,8 @@ import { Route as AppAreaRouteImport } from './routes/_app/$area'
 import { Route as AppAuditoriaRouteImport } from './routes/_app/auditoria'
 import { Route as AppCargasRouteImport } from './routes/_app/cargas'
 import { Route as AppSedesRouteImport } from './routes/_app/sedes'
+import { Route as AppCostosFichasRouteImport } from './routes/_app/costos.fichas'
+import { Route as AppCostosPreciosRouteImport } from './routes/_app/costos.precios'
 import { Route as AppCuentaClaveRouteImport } from './routes/_app/cuenta.clave'
 import { Route as AppReporteModuloRouteImport } from './routes/_app/reporte.$modulo'
 import { Route as AppTareaModuloRouteImport } from './routes/_app/tarea.$modulo'
@@ -54,6 +56,16 @@ const AppSedesRoute = AppSedesRouteImport.update({
   path: '/sedes',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCostosFichasRoute = AppCostosFichasRouteImport.update({
+  id: '/costos/fichas',
+  path: '/costos/fichas',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCostosPreciosRoute = AppCostosPreciosRouteImport.update({
+  id: '/costos/precios',
+  path: '/costos/precios',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppCuentaClaveRoute = AppCuentaClaveRouteImport.update({
   id: '/cuenta/clave',
   path: '/cuenta/clave',
@@ -77,6 +89,8 @@ export interface FileRoutesByFullPath {
   '/auditoria': typeof AppAuditoriaRoute
   '/cargas': typeof AppCargasRoute
   '/sedes': typeof AppSedesRoute
+  '/costos/fichas': typeof AppCostosFichasRoute
+  '/costos/precios': typeof AppCostosPreciosRoute
   '/cuenta/clave': typeof AppCuentaClaveRoute
   '/reporte/$modulo': typeof AppReporteModuloRoute
   '/tarea/$modulo': typeof AppTareaModuloRoute
@@ -88,6 +102,8 @@ export interface FileRoutesByTo {
   '/cargas': typeof AppCargasRoute
   '/sedes': typeof AppSedesRoute
   '/': typeof AppIndexRoute
+  '/costos/fichas': typeof AppCostosFichasRoute
+  '/costos/precios': typeof AppCostosPreciosRoute
   '/cuenta/clave': typeof AppCuentaClaveRoute
   '/reporte/$modulo': typeof AppReporteModuloRoute
   '/tarea/$modulo': typeof AppTareaModuloRoute
@@ -101,6 +117,8 @@ export interface FileRoutesById {
   '/_app/cargas': typeof AppCargasRoute
   '/_app/sedes': typeof AppSedesRoute
   '/_app/': typeof AppIndexRoute
+  '/_app/costos/fichas': typeof AppCostosFichasRoute
+  '/_app/costos/precios': typeof AppCostosPreciosRoute
   '/_app/cuenta/clave': typeof AppCuentaClaveRoute
   '/_app/reporte/$modulo': typeof AppReporteModuloRoute
   '/_app/tarea/$modulo': typeof AppTareaModuloRoute
@@ -114,6 +132,8 @@ export interface FileRouteTypes {
     | '/auditoria'
     | '/cargas'
     | '/sedes'
+    | '/costos/fichas'
+    | '/costos/precios'
     | '/cuenta/clave'
     | '/reporte/$modulo'
     | '/tarea/$modulo'
@@ -125,6 +145,8 @@ export interface FileRouteTypes {
     | '/cargas'
     | '/sedes'
     | '/'
+    | '/costos/fichas'
+    | '/costos/precios'
     | '/cuenta/clave'
     | '/reporte/$modulo'
     | '/tarea/$modulo'
@@ -137,6 +159,8 @@ export interface FileRouteTypes {
     | '/_app/cargas'
     | '/_app/sedes'
     | '/_app/'
+    | '/_app/costos/fichas'
+    | '/_app/costos/precios'
     | '/_app/cuenta/clave'
     | '/_app/reporte/$modulo'
     | '/_app/tarea/$modulo'
@@ -198,6 +222,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSedesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/costos/fichas': {
+      id: '/_app/costos/fichas'
+      path: '/costos/fichas'
+      fullPath: '/costos/fichas'
+      preLoaderRoute: typeof AppCostosFichasRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/costos/precios': {
+      id: '/_app/costos/precios'
+      path: '/costos/precios'
+      fullPath: '/costos/precios'
+      preLoaderRoute: typeof AppCostosPreciosRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/cuenta/clave': {
       id: '/_app/cuenta/clave'
       path: '/cuenta/clave'
@@ -228,6 +266,8 @@ interface AppRouteChildren {
   AppCargasRoute: typeof AppCargasRoute
   AppSedesRoute: typeof AppSedesRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppCostosFichasRoute: typeof AppCostosFichasRoute
+  AppCostosPreciosRoute: typeof AppCostosPreciosRoute
   AppCuentaClaveRoute: typeof AppCuentaClaveRoute
   AppReporteModuloRoute: typeof AppReporteModuloRoute
   AppTareaModuloRoute: typeof AppTareaModuloRoute
@@ -239,6 +279,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppCargasRoute: AppCargasRoute,
   AppSedesRoute: AppSedesRoute,
   AppIndexRoute: AppIndexRoute,
+  AppCostosFichasRoute: AppCostosFichasRoute,
+  AppCostosPreciosRoute: AppCostosPreciosRoute,
   AppCuentaClaveRoute: AppCuentaClaveRoute,
   AppReporteModuloRoute: AppReporteModuloRoute,
   AppTareaModuloRoute: AppTareaModuloRoute,

@@ -106,6 +106,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/costos/fichas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Datos de Central para una lista de códigos */
+        post: operations["fichas-productos"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/costos/fichas/imagenes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Imágenes de productos de Central (hasta 40 por pedido) */
+        post: operations["fichas-imagenes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/costos/precios/analisis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Valida un archivo de precios contra Central (no modifica nada) */
+        post: operations["precios-analizar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/costos/precios/lotes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Últimos lotes de precios aplicados */
+        get: operations["precios-lotes"];
+        put?: never;
+        /** Aplica precios en Central e Importadora y registra el lote */
+        post: operations["precios-aplicar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/costos/precios/lotes/{id}/reintento": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reintenta un lote en los servidores donde falló */
+        post: operations["precios-reintentar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/me": {
         parameters: {
             query?: never;
@@ -399,6 +485,20 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Analisis: {
+            avisos: string[];
+            errores: components["schemas"]["ErrorLinea"][];
+            items: components["schemas"]["ItemAnalisis"][];
+        };
+        AnalizarInputBody: {
+            archivo: string;
+            /** @description Texto del TXT: código, descripción, costo, precio, impuesto por línea */
+            contenido: string;
+        };
+        AplicarInputBody: {
+            archivo: string;
+            items: components["schemas"]["ItemAplicar"][];
+        };
         AuditoriaOutputBody: {
             items: components["schemas"]["Item"][];
             /** Format: int64 */
@@ -424,6 +524,9 @@ export interface components {
             /** Format: int64 */
             listas: number;
         };
+        CodigosInputBody: {
+            codigos: string[];
+        };
         Columna: {
             clave: string;
             /** @enum {string} */
@@ -447,6 +550,12 @@ export interface components {
             message?: string;
             /** @description The value at the given location */
             value?: unknown;
+        };
+        ErrorLinea: {
+            /** Format: int64 */
+            linea: number;
+            mensaje: string;
+            texto: string;
         };
         ErrorModel: {
             /**
@@ -514,6 +623,31 @@ export interface components {
             nombre: string;
             sede: string;
         };
+        Ficha: {
+            codigo: string;
+            conImagen: boolean;
+            /** Format: double */
+            costo: number;
+            descripcion: string;
+            encontrado: boolean;
+            /**
+             * Format: double
+             * @description Porcentaje
+             */
+            impuesto: number;
+            marca: string;
+            modelo: string;
+            /**
+             * Format: double
+             * @description Precio sin impuesto (USD)
+             */
+            precio: number;
+            /**
+             * Format: double
+             * @description Precio con impuesto (USD)
+             */
+            precioTotal: number;
+        };
         Fila: {
             error: string;
             /** @enum {string} */
@@ -532,6 +666,13 @@ export interface components {
             terminadaEn: string | null;
             tipo: string;
         };
+        Imagen: {
+            codigo: string;
+            /** @description Contenido en base64 */
+            datos: string;
+            /** @enum {string} */
+            tipo: "image/jpeg" | "image/png" | "image/gif";
+        };
         Item: {
             accion: string;
             /** Format: date-time */
@@ -543,8 +684,65 @@ export interface components {
             modulo: string;
             usuario: string;
         };
+        ItemAnalisis: {
+            codigo: string;
+            /** Format: double */
+            costo: number;
+            /** Format: double */
+            costoActual: number;
+            descripcion: string;
+            descripcionBD: string;
+            encontrado: boolean;
+            /**
+             * Format: int64
+             * @description Variantes que se actualizan junto con el código padre
+             */
+            hijos: number;
+            /** Format: double */
+            impuesto: number;
+            /** Format: double */
+            impuestoActual: number;
+            /** Format: int64 */
+            linea: number;
+            padre: boolean;
+            /** @description El precio sin impuesto queda por debajo del costo actual o del nuevo */
+            perdida: boolean;
+            /** Format: double */
+            precio: number;
+            /** Format: double */
+            precioActual: number;
+            /**
+             * Format: double
+             * @description Precio sin impuesto
+             */
+            precioNeto: number;
+            /** @description Promoción vigente del producto o de alguno de sus hijos */
+            promocion?: string;
+        };
+        ItemAplicar: {
+            codigo: string;
+            /** Format: double */
+            costo: number;
+            /** Format: double */
+            impuesto: number;
+            /** @description Lo calcula el servidor a partir del código */
+            padre?: boolean;
+            /** Format: double */
+            precio: number;
+        };
         LoginInputBody: {
             clave: string;
+            usuario: string;
+        };
+        Lote: {
+            archivo: string;
+            /** Format: date-time */
+            creadoEn: string;
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            productos: number;
+            servidores: components["schemas"]["ResultadoServidor"][];
             usuario: string;
         };
         Me: {
@@ -566,6 +764,24 @@ export interface components {
         ReintentarOutputBody: {
             /** Format: int64 */
             reprogramadas: number;
+        };
+        ResultadoServidor: {
+            /** Format: date-time */
+            actualizadoEn?: string;
+            error: string;
+            /** @enum {string} */
+            estado: "pendiente" | "aplicado" | "error";
+            /**
+             * Format: int64
+             * @description Filas de MA_PRODUCTOS modificadas, con los hijos de los códigos padre
+             */
+            filas: number;
+            /**
+             * Format: int64
+             * @description Productos del lote actualizados en este servidor
+             */
+            productos: number;
+            servidor: string;
         };
         Resumen: {
             /** Format: int64 */
@@ -808,6 +1024,200 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReintentarOutputBody"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "fichas-productos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CodigosInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ficha"][];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "fichas-imagenes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CodigosInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Imagen"][];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "precios-analizar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalizarInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Analisis"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "precios-lotes": {
+        parameters: {
+            query?: {
+                limite?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Lote"][];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "precios-aplicar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AplicarInputBody"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Lote"];
+                };
+            };
+            /** @description Error */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "precios-reintentar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Lote"];
                 };
             };
             /** @description Error */

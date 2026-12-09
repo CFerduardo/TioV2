@@ -1,0 +1,62 @@
+/* Tareas de Costos y precios: misma composición que la descarga de reportes (trabajo a la izquierda, resumen y acción a la derecha). */
+.pagina { --fuerte: color-mix(in oklab, var(--area) 72%, var(--tinta-fuerte)); --tinte: color-mix(in oklab, var(--area) 9%, var(--surface)); gap: 24px; }
+
+.tarjeta { display: grid; overflow: clip; border-radius: var(--radius-surface); background: var(--surface); }
+.columnaPrincipal { display: grid; align-content: start; gap: 24px; padding: 40px; min-width: 0; }
+.cabeza { display: grid; gap: 4px; }
+.cabeza h2 { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 400; line-height: 1.15; letter-spacing: var(--tracking-display); text-wrap: balance; }
+.desc { max-width: 60ch; font-size: var(--text-sm); color: var(--text-secondary); }
+.formato { display: grid; gap: 6px; padding: 14px 16px; border-radius: var(--radius-control); background: var(--surface-muted); font-size: var(--text-sm); color: var(--text-secondary); }
+.formato code { color: var(--text-primary); overflow-wrap: anywhere; }
+
+.lateral { display: grid; grid-template-rows: auto 1fr auto; gap: 22px; padding: 40px; background: var(--surface-muted); }
+.lateral h3 { font-size: var(--text-sm); font-weight: 500; color: var(--text-secondary); }
+.resumen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-content: start; }
+.resumen > div { display: grid; gap: 2px; }
+.resumen dt { font-size: var(--text-xs); color: var(--text-muted); }
+.resumen dd { font-size: var(--text-lg); font-weight: 500; font-variant-numeric: tabular-nums; }
+.acciones { display: grid; gap: 8px; }
+.acciones > button, .acciones > div { width: 100%; }
+.estado { font-size: var(--text-sm); color: var(--text-secondary); }
+.estado:empty { display: none; }
+
+/* Revisión de precios */
+.bloque { display: grid; gap: 12px; }
+.bloque h2 { font-size: var(--text-lg); font-weight: 500; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.tabla { overflow-x: auto; border-radius: var(--radius-surface); background: var(--surface); }
+.tabla table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: var(--text-sm); }
+.tabla th { position: sticky; top: 0; padding: 10px 12px; background: var(--tinte); color: var(--fuerte); font-weight: 500; text-align: left; vertical-align: bottom; }
+.tabla td { padding: 10px 12px; border-top: 1px solid var(--border-subtle); vertical-align: top; }
+.tabla th[data-num], .tabla td[data-num] { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabla tr[data-fuera] td { color: var(--text-muted); }
+.tabla tbody tr:hover td { background: var(--tinte); }
+.antes { display: block; font-size: var(--text-xs); color: var(--text-muted); }
+.alertas { display: flex; flex-wrap: wrap; gap: 4px; }
+.nota { font-size: var(--text-xs); color: var(--text-secondary); }
+
+/* Lotes */
+.lotes { display: grid; gap: 0; border-radius: var(--radius-surface); background: var(--surface); }
+.lote { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 16px 24px; }
+.lote + .lote { border-top: 1px solid var(--border-subtle); }
+.loteDatos { display: grid; gap: 2px; min-width: 0; }
+.loteDatos strong { font-weight: 500; overflow-wrap: anywhere; }
+.loteDatos span { font-size: var(--text-xs); color: var(--text-muted); }
+.servidores { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.error { grid-column: 1 / -1; font-size: var(--text-xs); color: var(--text-secondary); overflow-wrap: anywhere; }
+
+/* Fichas */
+.miniatura { display: block; width: 48px; height: 48px; border-radius: var(--radius-control); object-fit: contain; background: var(--surface-muted); }
+.cargando { animation: pulso 1.2s ease-in-out infinite; }
+@keyframes pulso { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .cargando { animation: none; } }
+
+@media (min-width: 768px) {
+  .tarjeta { grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); }
+}
+
+@media (max-width: 639px) {
+  .columnaPrincipal, .lateral { padding: 24px; gap: 20px; }
+  .lote { grid-template-columns: 1fr; padding: 16px; }
+  .servidores { justify-content: flex-start; }
+}
