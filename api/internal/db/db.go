@@ -5,8 +5,11 @@ import (
 	"context"
 	"database/sql"
 	"embed"
+	"errors"
 	"fmt"
 
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/stdlib"
 	"github.com/pressly/goose/v3"
@@ -29,6 +32,37 @@ func Open(ctx context.Context, url string) (*pgxpool.Pool, error) {
 		return nil, fmt.Errorf("no se pudo conectar a PostgreSQL: %w", err)
 	}
 	return pool, nil
+}
+
+// EnsureDatabase crea la base de TIO_DATABASE_URL si el servidor responde que no existe (SQLSTATE 3D000).
+// Se conecta a la base "postgres" del mismo servidor con el mismo usuario, que necesita permiso CREATEDB.
+// Devuelve true si la creó.
+func EnsureDatabase(ctx context.Context, url string) (bool, error) {
+	cfg, err := pgx.ParseConfig(url)
+	if err != nil {
+		return false, fmt.Errorf("TIO_DATABASE_URL inválida: %w", err)
+	}
+	conn, err := pgx.ConnectConfig(ctx, cfg)
+	if err == nil {
+		return false, conn.Close(ctx)
+	}
+	var pgErr *pgconn.PgError
+	if !errors.As(err, &pgErr) || pgErr.Code != "3D000" {
+		return false, fmt.Errorf("no se pudo conectar a PostgreSQL: %w", err)
+	}
+	nombre := cfg.Database
+	admin := cfg.Copy()
+	admin.Database = "postgres"
+	conn, err = pgx.ConnectConfig(ctx, admin)
+	if err != nil {
+		return false, fmt.Errorf("la base %q no existe y no se pudo entrar a \"postgres\" para crearla: %w", nombre, err)
+	}
+	defer conn.Close(ctx)
+	// CREATE DATABASE no admite parámetros: el nombre va como identificador escapado.
+	if _, err := conn.Exec(ctx, "CREATE DATABASE "+pgx.Identifier{nombre}.Sanitize()); err != nil {
+		return false, fmt.Errorf("creando la base %q: %w", nombre, err)
+	}
+	return true, nil
 }
 
 // Migrate ejecuta un comando de goose ("up", "down", "status", "redo"...) sobre el pool.

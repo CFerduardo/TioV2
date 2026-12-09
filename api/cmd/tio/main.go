@@ -19,6 +19,7 @@ import (
 	"log/slog"
 	"math/big"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"strings"
@@ -66,6 +67,13 @@ func run(args []string) error {
 		action := "up"
 		if len(args) > 0 {
 			action = args[0]
+		}
+		if action == "up" {
+			if creada, err := db.EnsureDatabase(context.Background(), cfg.DatabaseURL); err != nil {
+				return err
+			} else if creada {
+				fmt.Println("base de datos creada:", redactar(cfg.DatabaseURL))
+			}
 		}
 		return withPool(cfg, func(ctx context.Context, q *dbq.Queries, d deps) error {
 			if err := db.Migrate(ctx, d.pool, action); err != nil {
@@ -115,6 +123,13 @@ func serve(cfg config.Config) error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
+	if cfg.AutoMigrate {
+		if creada, err := db.EnsureDatabase(ctx, cfg.DatabaseURL); err != nil {
+			return err
+		} else if creada {
+			slog.Info("base de datos creada", "url", redactar(cfg.DatabaseURL))
+		}
+	}
 	pool, err := db.Open(ctx, cfg.DatabaseURL)
 	if err != nil {
 		return err
@@ -475,4 +490,13 @@ func partir(s string) []string {
 		}
 	}
 	return out
+}
+
+// redactar quita la clave de una URL de conexión para poder mostrarla en logs.
+func redactar(u string) string {
+	p, err := url.Parse(u)
+	if err != nil {
+		return "(url inválida)"
+	}
+	return p.Redacted()
 }
