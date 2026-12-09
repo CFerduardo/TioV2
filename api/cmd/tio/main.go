@@ -35,6 +35,7 @@ import (
 	"tio/internal/auth"
 	"tio/internal/carga"
 	"tio/internal/config"
+	"tio/internal/costos"
 	"tio/internal/db"
 	"tio/internal/db/dbq"
 	"tio/internal/httpapi"
@@ -166,7 +167,7 @@ func serve(cfg config.Config) error {
 
 	handler := httpapi.NewRouter(httpapi.Deps{
 		Config: cfg, Pool: pool, Auth: authSvc, Audit: audit.New(pool), Sedes: reg, Monitor: sedes.NewMonitor(reg),
-		Carga: cargaSvc, Reportes: reportes.New(pool, reg, legacy, cargaSvc.Hoy),
+		Carga: cargaSvc, Reportes: reportes.New(pool, reg, legacy, cargaSvc.Hoy), Costos: costos.New(pool, reg),
 	})
 	srv := &http.Server{
 		Addr: cfg.Addr, Handler: handler,

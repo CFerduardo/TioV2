@@ -6,6 +6,8 @@ package dbq
 
 import (
 	"time"
+
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type Auditoria struct {
@@ -19,10 +21,108 @@ type Auditoria struct {
 	CreadoEn  time.Time
 }
 
+type Carga struct {
+	Tipo           string
+	Sede           string
+	Fecha          pgtype.Date
+	Estado         string
+	Intentos       int32
+	Filas          int32
+	UltimoError    string
+	ProximoIntento time.Time
+	IniciadaEn     *time.Time
+	TerminadaEn    *time.Time
+	CargadaEn      *time.Time
+	CreadaEn       time.Time
+}
+
+type CasheaDium struct {
+	Sede        string
+	Fecha       pgtype.Date
+	Sucursal    string
+	Operaciones int32
+	Subtotal    pgtype.Numeric
+	Impuestos   pgtype.Numeric
+	Total       pgtype.Numeric
+	Cancelado   pgtype.Numeric
+	Vuelto      pgtype.Numeric
+}
+
+type ComprasCodigo struct {
+	Codigo     string
+	AgregadoEn time.Time
+}
+
+type Departamento struct {
+	Codigo      string
+	Descripcion string
+}
+
+type Deposito struct {
+	Sede        string
+	Codigo      string
+	Descripcion string
+}
+
+type MovimientosDium struct {
+	Sede     string
+	Fecha    pgtype.Date
+	Codigo   string
+	Entradas pgtype.Numeric
+	Salidas  pgtype.Numeric
+}
+
 type Permisos struct {
 	Codigo string
 	Area   string
 	Nombre string
+}
+
+type PosDium struct {
+	Sede      string
+	Fecha     pgtype.Date
+	Moneda    string
+	Grupo     string
+	Facturas  pgtype.Numeric
+	Productos pgtype.Numeric
+	Subtotal  pgtype.Numeric
+	Impuestos pgtype.Numeric
+	Total     pgtype.Numeric
+	Extra     []byte
+}
+
+type PreciosLote struct {
+	ID        int64
+	UsuarioID *int64
+	Usuario   string
+	Archivo   string
+	Items     []byte
+	CreadoEn  time.Time
+}
+
+type PreciosLoteServidore struct {
+	LoteID        int64
+	Servidor      string
+	Estado        string
+	Productos     int32
+	Filas         int32
+	Error         string
+	ActualizadoEn time.Time
+}
+
+type Producto struct {
+	Codigo          string
+	CodigoBase      string
+	Descripcion     string
+	Marca           string
+	Modelo          string
+	Departamento    string
+	ProveedorCodigo string
+	Proveedor       string
+	Costo           pgtype.Numeric
+	Precio          pgtype.Numeric
+	Impuesto        pgtype.Numeric
+	ActualizadoEn   time.Time
 }
 
 type RolPermisos struct {
@@ -60,6 +160,23 @@ type Sesiones struct {
 	UserAgent string
 }
 
+type StockActual struct {
+	Sede     string
+	Deposito string
+	Codigo   string
+	Cantidad pgtype.Numeric
+}
+
+type TributosDium struct {
+	Sede     string
+	Fecha    pgtype.Date
+	Caja     string
+	Facturas int32
+	Subtotal pgtype.Numeric
+	Impuesto pgtype.Numeric
+	Total    pgtype.Numeric
+}
+
 type UsuarioRoles struct {
 	UsuarioID int64
 	RolID     int64
@@ -76,4 +193,19 @@ type Usuarios struct {
 	UltimoAcceso     *time.Time
 	CreadoEn         time.Time
 	ActualizadoEn    time.Time
+}
+
+type VentasDium struct {
+	Sede         string
+	Fecha        pgtype.Date
+	Codigo       string
+	Descripcion  string
+	Departamento string
+	Cantidad     pgtype.Numeric
+	TotalUsd     pgtype.Numeric
+	ImpuestoUsd  pgtype.Numeric
+	PrecioUsd    pgtype.Numeric
+	TotalVes     pgtype.Numeric
+	ImpuestoVes  pgtype.Numeric
+	PrecioVes    pgtype.Numeric
 }

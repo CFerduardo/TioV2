@@ -18,6 +18,7 @@ import (
 	"tio/internal/auth"
 	"tio/internal/carga"
 	"tio/internal/config"
+	"tio/internal/costos"
 	"tio/internal/reportes"
 	"tio/internal/sedes"
 	"tio/internal/webui"
@@ -32,6 +33,7 @@ type Deps struct {
 	Monitor  *sedes.Monitor
 	Carga    *carga.Servicio
 	Reportes *reportes.Servicio
+	Costos   *costos.Servicio
 }
 
 const Version = "0.1.0"
@@ -64,6 +66,7 @@ func NewAPI(r chi.Router, d Deps) huma.API {
 	registerAuditoria(api, guard, d.Audit)
 	carga.Register(api, guard, d.Carga, d.Sedes, d.Audit)
 	reportes.Register(api, guard, d.Reportes, d.Audit)
+	costos.Register(api, guard, d.Costos, d.Audit)
 
 	huma.Register(api, huma.Operation{
 		OperationID: "salud", Method: http.MethodGet, Path: "/api/salud", Summary: "Estado del servicio", Tags: []string{"Sistema"},
