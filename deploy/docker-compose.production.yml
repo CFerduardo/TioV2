@@ -1,6 +1,6 @@
 # Producción: solo la app (API + SPA en un binario). La base es el PostgreSQL externo de .env.production
-# (172.21.250.38:50250, base "tio"). Al arrancar, el contenedor crea la base "tio" si no existe y aplica las
-# migraciones pendientes (TIO_AUTO_MIGRATE=true), así que una versión nueva migra sola al subirla.
+# (172.21.250.38:50250, base "TioV2", dueño c_tioAdmin). Al arrancar, el contenedor aplica las migraciones
+# pendientes (y crea la base si faltara y el usuario puede hacerlo) (TIO_AUTO_MIGRATE=true), así que una versión nueva migra sola al subirla.
 #
 # En el servidor, dentro de la carpeta que genera `make release`:
 #   docker load -i tio.tar

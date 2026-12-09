@@ -10,9 +10,9 @@ db:            ## PostgreSQL de desarrollo en Docker (puerto 5861)
 db-down:
 	docker compose -f deploy/docker-compose.yml down
 
-migrate-prod:  ## Migraciones en producción (lee deploy/.env.production; crea la base "tio" si falta; requiere la red interna)
+migrate-prod:  ## Migraciones en producción (lee deploy/.env.production; base "TioV2"; requiere la red interna)
 	@test -f deploy/.env.production || { echo "Falta deploy/.env.production (plantilla: deploy/.env.production.example)"; exit 1; }
-	@printf 'Se van a aplicar las migraciones en PRODUCCIÓN (base "tio"). Escriba si para continuar: '; read r; [ "$$r" = "si" ]
+	@printf 'Se van a aplicar las migraciones en PRODUCCIÓN (base "TioV2"). Escriba si para continuar: '; read r; [ "$$r" = "si" ]
 	cd api && set -a && . ../deploy/.env.production && set +a && go run ./cmd/tio migrate up
 
 release:       ## Imagen de producción y carpeta lista para copiar al servidor: release/tio-AAAAMMDD-HHMMSS

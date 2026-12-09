@@ -45,9 +45,9 @@ Importar usuarios: las claves viejas estaban en texto plano; se guardan con hash
 
 ## Producción
 
-La base es el PostgreSQL del servidor 172.21.250.38:50250 (el mismo que Accounts_Payable), con la base propia **`tio`**.
-Al arrancar, la API crea la base si no existe y aplica las migraciones pendientes (`TIO_AUTO_MIGRATE=true`): subir una
-versión nueva basta para migrar.
+La base es el PostgreSQL del servidor 172.21.250.38:50250 (el mismo que Accounts_Payable): base **`TioV2`**, dueño
+`c_tioAdmin`. Se crean una vez como superusuario (`CREATE USER c_tioAdmin ...; CREATE DATABASE "TioV2" OWNER c_tioAdmin;`).
+Al arrancar, la API aplica las migraciones pendientes (`TIO_AUTO_MIGRATE=true`): subir una versión nueva basta para migrar.
 
 1. `deploy/.env.production` con las credenciales reales (plantilla: `deploy/.env.production.example`; no se versiona).
 2. `make release` genera `release/tio-AAAAMMDD-HHMMSS/` con la imagen (`tio.tar`), el compose y el `.env.production`.
