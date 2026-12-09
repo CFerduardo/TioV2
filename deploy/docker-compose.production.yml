@@ -1,0 +1,24 @@
+# Producción: solo la app (API + SPA en un binario). La base es el PostgreSQL externo de .env.production
+# (172.21.250.38:50250, base "TioV2", dueño c_tioAdmin). Al arrancar, el contenedor aplica las migraciones
+# pendientes (y crea la base si faltara y el usuario puede hacerlo) (TIO_AUTO_MIGRATE=true), así que una versión nueva migra sola al subirla.
+#
+# En el servidor, dentro de la carpeta que genera `make release`:
+#   docker load -i tio.tar
+#   docker compose -f docker-compose.production.yml up -d
+#   docker compose -f docker-compose.production.yml logs -f app
+#   docker compose -f docker-compose.production.yml run --rm app usuarios crear-admin -cedula V123   # primer administrador
+services:
+  app:
+    image: tio:latest
+    container_name: tio
+    restart: unless-stopped
+    ports:
+      # Puerto del servidor:puerto del contenedor. 5860 es el asignado a este proyecto en
+      # /home/abraham/Desarrollo/PUERTOS.md; para otro, APP_PORT=... docker compose up -d.
+      - "${APP_PORT:-5860}:8080"
+    env_file:
+      - path: .env.production
+        required: true
+    environment:
+      - TZ=America/Caracas
+      - TIO_AUTO_MIGRATE=true

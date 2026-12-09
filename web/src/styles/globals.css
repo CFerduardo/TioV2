@@ -1,0 +1,239 @@
+/* Tokens de Arc primero; el mundo TIO AMMI los sobrescribe más abajo. */
+@import "../components/arc/foundation.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/* Escalas de marca (las mismas de TIO AMMI · Control Interno). */
+@theme static {
+  --color-blue-whale-50: #eff9ff;
+  --color-blue-whale-100: #def2ff;
+  --color-blue-whale-200: #b5e6ff;
+  --color-blue-whale-300: #73d3ff;
+  --color-blue-whale-400: #2ac0ff;
+  --color-blue-whale-500: #00aef9;
+  --color-blue-whale-600: #0090d6;
+  --color-blue-whale-700: #0072ad;
+  --color-blue-whale-800: #005e8e;
+  --color-blue-whale-900: #054d75;
+  --color-blue-whale-950: #032f4b;
+
+  --color-persian-red-300: #fba6aa;
+  --color-persian-red-400: #f67379;
+  --color-persian-red-500: #ed464e;
+  --color-persian-red-600: #d5252d;
+  --color-persian-red-700: #b71e25;
+}
+
+@theme inline {
+  --radius-lg: var(--radius-control);
+  --radius-xl: var(--radius-panel);
+  --font-sans: var(--font-body);
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-brand: var(--brand-primary);
+  --color-brand-accent: var(--brand-secondary);
+}
+
+/*
+ * TIO AMMI · Operaciones.
+ * Misma familia que Control Interno (Blue Whale + Persian Red, Montserrat, barra superior azul marino),
+ * con más color: cada área del negocio tiene su tono categórico, que aparece en su punto, en el filo
+ * superior de su panel y en sus gráficos. El rojo de marca solo destaca un dato.
+ */
+:root {
+  color-scheme: light;
+  --font-display: "Montserrat Variable", sans-serif;
+  --font-body: "Montserrat Variable", sans-serif;
+  --tracking-display: -0.025em;
+  --tracking-body: -0.005em;
+
+  --background: #f6f7f9;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-muted: #f1f3f6;
+  --foreground: var(--brand-primary);
+  --text-secondary: #4e5866;
+  --text-muted: #6b7482;
+  --border: #e3e6eb;
+  --border-subtle: #eef0f3;
+  --border-strong: #cfd4db;
+  --link: var(--color-blue-whale-700);
+
+  --accent: var(--brand-primary);
+  --accent-strong: var(--color-blue-whale-900);
+  --accent-subtle: color-mix(in oklab, var(--color-blue-whale-950) 8%, transparent);
+  --accent-foreground: #ffffff;
+  --control-on: var(--brand-primary);
+  --control-glyph: #ffffff;
+  --control-fill: var(--brand-primary);
+  --focus-outline: var(--color-blue-whale-600);
+
+  --radius-control: 0.75rem;
+  --radius-panel: 1rem;
+  --radius-surface: 1.375rem;
+  --control-height-sm: 2rem;
+  --control-height-md: 2.25rem;
+  --control-height-lg: 2.625rem;
+
+  --shadow-resting: 0 1px 2px rgb(3 47 75 / 0.05);
+  --shadow-raised: 0 4px 12px rgb(3 47 75 / 0.07), 0 1px 2px rgb(3 47 75 / 0.05);
+  --shadow-floating: 0 16px 40px rgb(3 47 75 / 0.14), 0 2px 6px rgb(3 47 75 / 0.06);
+
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #dc2626;
+
+  /* Áreas del negocio: paleta categórica armonizada con el azul marino. Siempre junto a su nombre. */
+  --area-inventario: #0e8a7e;
+  --area-ventas: #2a6cb8;
+  --area-compras: #c75a28;
+  --area-costos: #6d4fc4;
+  --area-tributos: #b07f0c;
+  --area-sedes: #b23d78;
+  --area-admin: #64748b;
+
+  --series-1: var(--area-ventas);
+  --series-2: var(--area-compras);
+  --series-3: var(--area-inventario);
+  --series-4: var(--area-tributos);
+
+  --logo-ink: #29346d;
+  --logo-accent: #d4232d;
+  --brand-primary: var(--color-blue-whale-950);
+  --brand-secondary: var(--color-persian-red-600);
+  /* Tono fuerte de un área para TEXTO e iconos: el color del área oscurecido en claro, aclarado en oscuro. */
+  --tinta-fuerte: black;
+  /* Lo que va encima de un relleno en tono fuerte (texto de botones primarios teñidos). */
+  --sobre-fuerte: #fff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --tinta-fuerte: white;
+  --sobre-fuerte: #0e141b;
+  --background: #070b10;
+  --surface: #0e141b;
+  --surface-raised: #141c25;
+  --surface-muted: #18212b;
+  --foreground: #f4f7fa;
+  --text-secondary: #b3bdc8;
+  --text-muted: #96a1ad;
+  --border: #222c37;
+  --border-subtle: #1a232d;
+  --border-strong: #354251;
+  --link: var(--color-blue-whale-300);
+
+  --accent: var(--brand-primary);
+  --accent-strong: var(--color-blue-whale-200);
+  --accent-subtle: color-mix(in oklab, var(--color-blue-whale-300) 16%, transparent);
+  --accent-foreground: var(--color-blue-whale-950);
+  --control-on: var(--color-blue-whale-700);
+  --control-glyph: #ffffff;
+  --control-fill: var(--color-blue-whale-700);
+  --focus-outline: var(--color-blue-whale-400);
+
+  --shadow-resting: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-raised: 0 6px 16px rgb(0 0 0 / 0.35);
+  --shadow-floating: 0 18px 44px rgb(0 0 0 / 0.5);
+
+  --success: #68cd8f;
+  --warning: #f0ba59;
+  --danger: var(--color-persian-red-400);
+
+  --area-inventario: #2fb5a7;
+  --area-ventas: #4f97e0;
+  --area-compras: #e47f4c;
+  --area-costos: #9d86ec;
+  --area-tributos: #d9aa3c;
+  --area-sedes: #de6aa5;
+  --area-admin: #8d9bab;
+
+  --logo-ink: #ffffff;
+  --logo-accent: var(--color-persian-red-400);
+  --brand-primary: var(--color-blue-whale-300);
+  --brand-secondary: var(--color-persian-red-500);
+}
+
+/* Superficies en azul marino (barra superior, panel de marca del login), en ambos temas. */
+.on-brand {
+  --foreground: #ffffff;
+  --text-secondary: var(--color-blue-whale-200);
+  --text-muted: var(--color-blue-whale-300);
+  --surface: var(--color-blue-whale-950);
+  --surface-raised: var(--color-blue-whale-900);
+  --surface-muted: var(--color-blue-whale-900);
+  --border: var(--color-blue-whale-900);
+  --border-subtle: var(--color-blue-whale-900);
+  --border-strong: var(--color-blue-whale-800);
+  --background: var(--color-blue-whale-950);
+  --focus-outline: var(--color-blue-whale-300);
+  --logo-ink: #ffffff;
+  --logo-accent: var(--color-persian-red-300);
+  --area-inventario: #34c3b4;
+  --area-ventas: #5ea6ee;
+  --area-compras: #f08a55;
+  --area-costos: #a993f2;
+  --area-tributos: #e6b545;
+  --area-sedes: #ea79b2;
+  --area-admin: #a3b0bf;
+  background: var(--color-blue-whale-950);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    letter-spacing: var(--tracking-body);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-blue-whale-600) 20%, transparent);
+  }
+  input,
+  textarea {
+    caret-color: var(--link);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+}
+
+/* Cifras y fechas alineadas en columnas. */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Códigos (sede, sucursal, IP, atajos): mono. Nunca para cifras. */
+.code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: 0;
+}
