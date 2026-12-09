@@ -1,0 +1,23 @@
+# Secretos
+.env
+*.env.local
+!.env.example
+
+# Compilados
+bin/
+api/internal/webui/dist/*
+!api/internal/webui/dist/.keep
+
+# Web
+web/node_modules/
+web/openapi.json
+*.tsbuildinfo
+
+# Sistema anterior (Flask)
+__pycache__/
+*.pyc
+legacy/.venv/
+legacy/uploads/
+
+# impeccable live (sesiones y estado local)
+web/.impeccable/

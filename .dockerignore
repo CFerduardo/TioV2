@@ -1,0 +1,6 @@
+**/node_modules
+**/.env
+legacy
+api/internal/webui/dist
+web/openapi.json
+.git
